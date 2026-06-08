@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>국악기 이름 초성 퀴즈</title>
+<style>
+body{
+    font-family:"Malgun Gothic",sans-serif;
+    background:#f4f9ff;
+    text-align:center;
+    padding:30px;
+}
+.quiz-box{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{color:#2c3e50;}
+.desc{
+    font-size:22px;
+    margin:20px 0;
+    line-height:1.6;
+}
+.hint{
+    font-size:32px;
+    font-weight:bold;
+    color:#e74c3c;
+    margin:15px;
+}
+input{
+    padding:10px;
+    font-size:20px;
+    width:260px;
+    text-align:center;
+}
+button{
+    padding:10px 20px;
+    font-size:18px;
+    margin-top:15px;
+    cursor:pointer;
+}
+#result{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-box">
+<h1>🎵 국악기 이름 초성 퀴즈 🎵</h1>
+
+<div id="score">점수 : 0 / 7</div>
+
+<h3 id="questionNumber"></h3>
+
+<div class="desc" id="description"></div>
+
+<div class="hint" id="hint"></div>
+
+<input type="text" id="answer" placeholder="국악기 이름 입력">
+<br>
+<button onclick="checkAnswer()">정답 확인</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+const quizData = [
+{name:"가야금", hint:"ㄱㅇㄱ", desc:"열두 줄을 뜯어서 연주하는 대표적인 우리나라 현악기"},
+{name:"장구", hint:"ㅈㄱ", desc:"양쪽 면을 채로 쳐서 연주하는 타악기"},
+{name:"꽹과리", hint:"ㄲㄱㄹ", desc:"작은 금속 악기로 농악에서 자주 사용됨"},
+{name:"북", hint:"ㅂ", desc:"둥근 몸통을 두드려 소리를 내는 타악기"},
+{name:"대금", hint:"ㄷㄱ", desc:"옆으로 부는 큰 대나무 피리"},
+{name:"해금", hint:"ㅎㄱ", desc:"두 줄 사이를 활로 문질러 연주하는 악기"},
+{name:"소금", hint:"ㅅㄱ", desc:"대금보다 작은 우리나라 전통 피리"}
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function loadQuestion(){
+    document.getElementById("questionNumber").textContent =
+        `문제 ${currentQuestion+1} / ${quizData.length}`;
+
+    document.getElementById("description").textContent =
+        quizData[currentQuestion].desc;
+
+    document.getElementById("hint").textContent =
+        quizData[currentQuestion].hint;
+
+    document.getElementById("answer").value = "";
+    document.getElementById("answer").focus();
+    document.getElementById("result").textContent = "";
+}
+
+function getTitle(score){
+    if(score === 7) return "🏆 국악기 박사";
+    if(score >= 5) return "🌟 국악기 탐험가";
+    if(score >= 3) return "🎶 국악기 도전자";
+    return "🌱 국악기 새싹";
+}
+
+function checkAnswer(){
+    const userAnswer =
+        document.getElementById("answer").value.trim();
+
+    const correctAnswer =
+        quizData[currentQuestion].name;
+
+    if(userAnswer === correctAnswer){
+        score++;
+        document.getElementById("result").innerHTML="⭕ 정답입니다!";
+        document.getElementById("result").style.color="green";
+    }else{
+        document.getElementById("result").innerHTML =
+        `❌ 오답! 정답은 <b>${correctAnswer}</b>입니다.`;
+        document.getElementById("result").style.color="red";
+    }
+
+    document.getElementById("score").textContent =
+    `점수 : ${score} / ${quizData.length}`;
+
+    setTimeout(()=>{
+        currentQuestion++;
+
+        if(currentQuestion < quizData.length){
+            loadQuestion();
+        }else{
+            document.querySelector(".quiz-box").innerHTML = `
+            <h1>🎉 퀴즈 완료!</h1>
+            <h2>최종 점수 : ${score} / ${quizData.length}</h2>
+            <h2>${getTitle(score)}</h2>
+            <p>수고했어요! 우리나라 국악기를 잘 알고 있네요.</p>
+            <button onclick="location.reload()">다시 하기</button>
+            `;
+        }
+    },1500);
+}
+
+document.getElementById("answer").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        checkAnswer();
+    }
+});
+
+loadQuestion();
+</script>
+
+</body>
+</html>
